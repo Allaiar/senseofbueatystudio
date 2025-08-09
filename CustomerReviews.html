@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Отзывы - Hello Beauty</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  </head>
+  <style>
+    * {
+      font-family: "Montserrat", sans-serif;
+    }
+    .menu {
+      display: flex;
+      flex-direction: row;
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu-button-container {
+      display: none;
+      height: 100%;
+      width: 30px;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+
+    .menu-button,
+    .menu-button::before,
+    .menu-button::after {
+      display: block;
+      background-image: linear-gradient(
+        to bottom right,
+        rgb(10, 10, 10),
+        rgb(20, 20, 20)
+      );
+      position: absolute;
+      height: 2.6px;
+      width: 35px;
+      transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      border-radius: 2px;
+    }
+
+    .menu-button::before {
+      content: "";
+      margin-top: -8px;
+    }
+
+    .menu-button::after {
+      content: "";
+      margin-top: 8px;
+    }
+
+    #menu-toggle:checked + .menu-button-container .menu-button::before {
+      margin-top: 0px;
+      transform: rotate(405deg);
+    }
+
+    #menu-toggle:checked + .menu-button-container .menu-button {
+      background: rgba(255, 255, 255, 0);
+    }
+
+    #menu-toggle:checked + .menu-button-container .menu-button::after {
+      margin-top: 0px;
+      transform: rotate(-405deg);
+    }
+    .modal {
+      margin-top: 4px;
+    }
+    ul.menu li {
+      position: relative;
+    }
+    ul.menu li::before {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #2e784d;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease-in-out;
+    }
+    ul.menu li.active::before {
+      transform: scaleX(1.1);
+    }
+    @media (max-width: 768px) {
+      .menu-button-container {
+        display: flex;
+      }
+      .menu {
+        position: absolute;
+        top: 81px;
+        left: 0;
+        flex-direction: column;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        z-index: 998;
+      }
+      #menu-toggle ~ .menu li {
+        height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        transition: height 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #menu-toggle:checked ~ .menu li {
+        height: 3.5em;
+        padding: 1em;
+        transition: height 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .menu > li {
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0.5em 0;
+        width: 100%;
+        background-color: white;
+      }
+      .menu > li:not(:last-child) {
+        border-bottom: 3px solid #d3d3d3;
+      }
+
+      .menu > li {
+        margin: 0 1rem;
+        overflow: hidden;
+      }
+      .modal {
+        margin-top: -4px;
+      }
+    }
+    .nav-flex {
+      display: flex;
+      padding: 0em 7vw;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fade-on-scroll {
+      opacity: 0;
+      transition: all 0.7s ease;
+      pointer-events: none; /* Отключаем взаимодействие */
+      visibility: hidden; /* Полное скрытие */
+    }
+
+    .fade-left {
+      transform: translateX(-40px);
+    }
+    .fade-right {
+      transform: translateX(20px);
+    }
+    .fade-top {
+      transform: translateY(-60px);
+    }
+    .fade-down {
+      transform: translateY(60px);
+    }
+    .fade-top-2 {
+      transform: translateY(-15px);
+    }
+    .fade-down-5 {
+      transform: translateY(15px);
+    }
+    @media (max-width: 640px) {
+      .fade-left {
+        transform: translateX(-15px);
+      }
+      .fade-right {
+        transform: translateX(15px);
+      }
+    }
+    .fade-on-scroll.active {
+      opacity: 1;
+      transform: translateX(0);
+      visibility: visible; /* Показываем обратно */
+      pointer-events: auto; /* Включаем взаимодействие */
+    }
+    .fade-up-right {
+      transform: translate(15px, -15px); /* Сместим вправо и вверх */
+    }
+    .fade-up-left {
+      transform: translate(-15px, -15px); /* Сместим вправо и вверх */
+    }
+    .fade-down-left {
+      transform: translate(-15px, 15px); /* Сместим вправо и вверх */
+    }
+    .fade-down-right {
+      transform: translate(15px, 15px); /* Сместим вправо и вверх */
+    }
+  </style>
+  <body class="bg-[#FAF3EB] text-gray-800 font-sans">
+    <header
+      class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <div class="text-2xl font-medium text-gray-900 whitespace-nowrap">
+          <a href="index.html"> Sense of Beauty </a>
+        </div>
+
+        <!-- Десктоп меню -->
+
+        <nav class="nav-flex font-medium">
+          <div className="md:flex hidden w-[30px]"></div>
+          <div class="max-md:flex hidden">
+            <input id="menu-toggle" type="checkbox" />
+            <label class="menu-button-container" for="menu-toggle">
+              <div class="menu-button"></div>
+            </label>
+            <ul
+              class="bg-white/80 backdrop-blur-lg md:flex md:space-x-4 -mt-5 border-b-4 border-[#D39A78] max-[768px]:space-y-2 menu items-center desktop-menu"
+            >
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="index.html">Main</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Injectable.html">Injectables</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Facialcare.html">Facialcare</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Hardwarecosmetology.html">Hardwarecosmetology</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Permanentmakeup.html">Permanentmakeup</a>
+              </li>
+              <li
+                class="nav-list-item cursor-pointer text-[#D39A78] font-semibold"
+              >
+                <a href="CustomerReviews.html">Customer Reviews</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="contact.html">Contacts</a>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="flex justify-between items-center max-md:hidden relative z-50"
+          >
+            <nav class="font-medium">
+              <ul class="flex gap-x-4 items-center font-medium">
+                <li class="cursor-pointer hover:text-[#F5DACA]">
+                  <a href="index.html">Main</a>
+                </li>
+
+                <!-- Выпадающий блок -->
+                <li class="relative">
+                  <button
+                    id="dropdownBtn"
+                    class="flex items-center gap-1 hover:text-[#F5DACA]"
+                  >
+                    Services
+                    <svg
+                      id="arrowIcon"
+                      class="w-4 h-4 transition-transform duration-200"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+                  <ul
+                    id="dropdownMenu"
+                    class="absolute left-0 mt-2 bg-white shadow-lg border rounded-md min-w-[200px] z-20 hidden"
+                  >
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Injectable.html">Injectables</a>
+                    </li>
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Facialcare.html">Facialcare</a>
+                    </li>
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Hardwarecosmetology.html">Hardwarecosmetology</a>
+                    </li>
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Permanentmakeup.html">Permanentmakeup</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="text-[#D39A78] font-semibold">
+                  <a href="CustomerReviews.html">Customer Reviews</a>
+                </li>
+                <li class="cursor-pointer hover:text-[#F5DACA]">
+                  <a href="contact.html">Contacts</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <script>
+      const dropdownBtn = document.getElementById("dropdownBtn");
+      const dropdownMenu = document.getElementById("dropdownMenu");
+      const arrowIcon = document.getElementById("arrowIcon");
+
+      dropdownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle("hidden");
+        arrowIcon.classList.toggle("rotate-180");
+      });
+
+      // Закрытие при клике вне меню
+      document.addEventListener("click", (e) => {
+        if (!dropdownMenu.classList.contains("hidden")) {
+          dropdownMenu.classList.add("hidden");
+          arrowIcon.classList.remove("rotate-180");
+        }
+      });
+
+      // Чтобы меню не закрывалось при клике на него
+      dropdownMenu.addEventListener("click", (e) => e.stopPropagation());
+    </script>
+
+    <!-- Заголовок страницы -->
+    <header class="pt-10 text-center">
+      <h1 class="md:text-4xl text-3xl font-bold text-[#8B5E3C]">
+        Customer Reviews
+      </h1>
+      <p class="text-lg mt-2 text-gray-600">
+        Your opinion is our greatest reward
+      </p>
+    </header>
+
+    <!-- Секция отзывов -->
+    <section
+      class="max-w-6xl mx-auto px-4 py-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+    >
+      <!-- Отзыв 1 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <p class="text-gray-700 text-sm mb-4">
+          Sense of Beauty made me leave the salon with a huge smile and glowing
+          skin! It’s very professional, precise and honest. I felt very good in
+          Bairas hands. For my skin I would always choose sense of beauty again
+          🩷
+        </p>
+        <div class="flex items-center space-x-4">
+          <img
+            src="https://i.pravatar.cc/60?img=1"
+            alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+            class="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p class="font-semibold text-[#8B5E3C]">Dayana Honikel</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отзыв 2 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <p class="text-gray-700 text-sm mb-4">
+          I had a wonderful experience with very kindly and professional
+          masters! I had a problem with my skin and this laser treatment was a
+          great solution. It helped me so well , I feel much better now. Thank
+          you 🤍
+        </p>
+        <div class="flex items-center space-x-4">
+          <img
+            src="https://i.pravatar.cc/60?img=2"
+            alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+            class="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p class="font-semibold text-[#8B5E3C]">Amulanga Erdnieva</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отзыв 3 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <p class="text-gray-700 text-sm mb-4">
+          I really liked the SenseBeauty studio, the spa treatments were
+          wonderful, I completely relaxed and recovered. Excellent specialists,
+          professionals in their field. I will definitely come back here.
+        </p>
+        <div class="flex items-center space-x-4">
+          <img
+            src="https://i.pravatar.cc/60?img=3"
+            alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+            class="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p class="font-semibold text-[#8B5E3C]">Svetlana Erdni</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <p class="text-gray-700 text-sm mb-4">
+          Today I finally made time for a much-anticipated facial — I had a deep
+          cleansing and cold plasma treatment. Honestly, the result exceeded all
+          my expectations! 💆🏻‍♀️✨
+        </p>
+        <div class="flex items-center space-x-4">
+          <img
+            src="https://i.pravatar.cc/60?img=1"
+            alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+            class="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p class="font-semibold text-[#8B5E3C]">Sho Karimova</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отзыв 2 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <p class="text-gray-700 text-sm mb-4">
+          I had a facial cleansing procedure and was absolutely delighted! The
+          place is very clean, cozy, and pleasant — everything is sterile and
+          thoughtfully arranged down to the smallest detail. You can really feel
+          that they care about every client.
+        </p>
+        <div class="flex items-center space-x-4">
+          <img
+            src="https://i.pravatar.cc/60?img=2"
+            alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+            class="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p class="font-semibold text-[#8B5E3C]">Nigina Yarasheva</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отзыв 3 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <p class="text-gray-700 text-sm mb-4">
+          I rarely leave reviews, but my experience at this beauty salon was
+          truly outstanding and deserves to be shared. From the moment I walked
+          through the door, I was greeted with warmth and professionalism that
+          instantly put me at ease. The ambience is serene, spotless, and
+          beautifully designed—everything you’d hope for in a place dedicated to
+          wellness and beauty.
+        </p>
+        <div class="flex items-center space-x-4">
+          <img
+            src="https://i.pravatar.cc/60?img=3"
+            alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+            class="w-12 h-12 rounded-full"
+          />
+          <div>
+            <p class="font-semibold text-[#8B5E3C]">Konstantin Petrov</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Добавьте больше отзывов по аналогии -->
+    </section>
+    <footer class="bg-[#FCF3EF]">
+      <div class="grid md:grid-cols-2">
+        <!-- Левая часть -->
+        <div class="py-12 text-[#000] space-y-6 flex justify-center px-8">
+          <div class="flex flex-col justify-center">
+            <div class="text-center fade-on-scroll fade-left">
+              <div class="flex justify-start mb-6 items-center">
+                <div class="flex items-center justify-center gap-1">
+                  <p class="text-3xl">
+                    <ion-icon name="call"></ion-icon>
+                  </p>
+                  <a
+                    href="https://wa.me/19297817207"
+                    class="text-2xl font-medium mb-2 text-start"
+                  >
+                    +1 (929) 781-7207
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-3xl font-medium fade-on-scroll fade-left">
+                <ion-icon name="location-outline"></ion-icon>
+              </h3>
+              <p class="text-md font-semibold mb-8 fade-on-scroll fade-left">
+                1009 Brighton Beach Ave, Suite 303, Brooklyn,
+                <br />
+                NY 11235
+              </p>
+            </div>
+
+            <div>
+              <h3
+                class="text-2xl font-medium mb-4 fade-on-scroll fade-from-back inline-block"
+              >
+                follow us
+              </h3>
+              <div class="flex gap-4 text-3xl mb-4 fade-on-scroll fade-down">
+                <a href="#">
+                  <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+                <a href="https://www.instagram.com/sense_beauty_nyc/">
+                  <ion-icon name="logo-instagram"></ion-icon> </a
+                ><a href="https://wa.me/19297817207">
+                  <ion-icon name="logo-whatsapp"></ion-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть с картинкой и фоном -->
+        <div class="relative">
+          <div
+            class="absolute top-0 left-0 w-1/3 h-full bg-[#F5DACA] z-0 fade-on-scroll fade-left"
+          ></div>
+          <div
+            class="relative z-10 hidden md:flex justify-center items-center h-full fade-on-scroll fade-right"
+          >
+            <img
+              src="https://shelly.ua/image/catalog/blog/yak-omoloditi-shkiru-ruk/yak-omoloditi-shkiru-ruk-3.jpg.webp"
+              alt="Beauty studio in Brooklyn NYC — skincare, injectables, and permanent makeup"
+              class="max-h-96 object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Подвал -->
+    <footer class="bg-[#333333] text-white py-12 text-center">
+      <p class="text-sm">@Sense of Beauty NYC 2025 / New York, USA</p>
+      <div class="flex justify-center items-center">
+        <p class="text-xs text-gray-400">
+          Developed by a team of professionals —
+        </p>
+        <p class="ml-1.5 mt-1 text-xl">
+          <a
+            href="https://www.instagram.com/ascending_sales_online/"
+            title="Instagram"
+            aria-label="Instagram"
+          >
+            <ion-icon name="logo-instagram"></ion-icon>
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          } else {
+            entry.target.classList.remove("active");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    ); // 20% видимости
+
+    document
+      .querySelectorAll(".fade-on-scroll")
+      .forEach((el) => observer.observe(el));
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+</html>

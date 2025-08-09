@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Facial Treatments & Skincare in Brooklyn, NYC | Deep Cleansing & Peels
+    </title>
+    <meta
+      name="description"
+      content="Professional facials, microneedling, chemical peels & acne treatments in Brooklyn. Personalized skincare at Sense of Beauty Studio NYC. Schedule your visit!"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+  </head>
+  <style>
+    * {
+      font-family: "Montserrat", sans-serif;
+    }
+    .menu {
+      display: flex;
+      flex-direction: row;
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu-button-container {
+      display: none;
+      height: 100%;
+      width: 30px;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+
+    .menu-button,
+    .menu-button::before,
+    .menu-button::after {
+      display: block;
+      background-image: linear-gradient(
+        to bottom right,
+        rgb(10, 10, 10),
+        rgb(20, 20, 20)
+      );
+      position: absolute;
+      height: 2.6px;
+      width: 35px;
+      transition: transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      border-radius: 2px;
+    }
+
+    .menu-button::before {
+      content: "";
+      margin-top: -8px;
+    }
+
+    .menu-button::after {
+      content: "";
+      margin-top: 8px;
+    }
+
+    #menu-toggle:checked + .menu-button-container .menu-button::before {
+      margin-top: 0px;
+      transform: rotate(405deg);
+    }
+
+    #menu-toggle:checked + .menu-button-container .menu-button {
+      background: rgba(255, 255, 255, 0);
+    }
+
+    #menu-toggle:checked + .menu-button-container .menu-button::after {
+      margin-top: 0px;
+      transform: rotate(-405deg);
+    }
+    .modal {
+      margin-top: 4px;
+    }
+    ul.menu li {
+      position: relative;
+    }
+    ul.menu li::before {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #2e784d;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease-in-out;
+    }
+    ul.menu li.active::before {
+      transform: scaleX(1.1);
+    }
+    @media (max-width: 768px) {
+      .menu-button-container {
+        display: flex;
+      }
+      .menu {
+        position: absolute;
+        top: 81px;
+        left: 0;
+        flex-direction: column;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        z-index: 998;
+      }
+      #menu-toggle ~ .menu li {
+        height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        transition: height 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #menu-toggle:checked ~ .menu li {
+        height: 3.5em;
+        padding: 1em;
+        transition: height 400ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .menu > li {
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0.5em 0;
+        width: 100%;
+        background-color: white;
+      }
+      .menu > li:not(:last-child) {
+        border-bottom: 3px solid #d3d3d3;
+      }
+
+      .menu > li {
+        margin: 0 1rem;
+        overflow: hidden;
+      }
+      .modal {
+        margin-top: -4px;
+      }
+    }
+    .nav-flex {
+      display: flex;
+      padding: 0em 7vw;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fade-on-scroll {
+      opacity: 0;
+      transition: all 0.7s ease;
+      pointer-events: none; /* Отключаем взаимодействие */
+      visibility: hidden; /* Полное скрытие */
+    }
+
+    .fade-left {
+      transform: translateX(-40px);
+    }
+    .fade-right {
+      transform: translateX(20px);
+    }
+    .fade-top {
+      transform: translateY(-60px);
+    }
+    .fade-down {
+      transform: translateY(60px);
+    }
+    .fade-top-2 {
+      transform: translateY(-15px);
+    }
+    .fade-down-5 {
+      transform: translateY(15px);
+    }
+    @media (max-width: 640px) {
+      .fade-left {
+        transform: translateX(-15px);
+      }
+      .fade-right {
+        transform: translateX(15px);
+      }
+    }
+    .fade-on-scroll.active {
+      opacity: 1;
+      transform: translateX(0);
+      visibility: visible; /* Показываем обратно */
+      pointer-events: auto; /* Включаем взаимодействие */
+    }
+    .fade-up-right {
+      transform: translate(15px, -15px); /* Сместим вправо и вверх */
+    }
+    .fade-up-left {
+      transform: translate(-15px, -15px); /* Сместим вправо и вверх */
+    }
+    .fade-down-left {
+      transform: translate(-15px, 15px); /* Сместим вправо и вверх */
+    }
+    .fade-down-right {
+      transform: translate(15px, 15px); /* Сместим вправо и вверх */
+    }
+  </style>
+  <body class="bg-white text-gray-800 font-Facial min-h-screen flex flex-col">
+    <header
+      class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <div class="text-2xl font-medium tracking-tight text-gray-900">
+          <a href="index.html"> Sense of Beauty </a>
+        </div>
+
+        <!-- Десктоп меню -->
+
+        <nav class="nav-flex">
+          <div className="md:flex hidden w-[30px]"></div>
+          <div class="max-md:flex hidden">
+            <input id="menu-toggle" type="checkbox" />
+            <label class="menu-button-container" for="menu-toggle">
+              <div class="menu-button"></div>
+            </label>
+            <ul
+              class="bg-white/80 backdrop-blur-lg md:flex md:space-x-4 -mt-5 border-b-4 border-[#D39A78] max-[768px]:space-y-2 menu items-center desktop-menu"
+            >
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="index.html">Main</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Injectable.html">Injectables</a>
+              </li>
+              <li
+                class="nav-list-item cursor-pointer text-[#D39A78] font-semibold"
+              >
+                <a href="Facialcare.html">Facialcare</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Hardwarecosmetology.html">Hardwarecosmetology</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="Permanentmakeup.html">Permanentmakeup</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="CustomerReviews.html">Customer Reviews</a>
+              </li>
+              <li class="nav-list-item cursor-pointer hover:text-[#F5DACA]">
+                <a href="contact.html">Contacts</a>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="flex justify-between items-center max-md:hidden relative z-50"
+          >
+            <nav class="desktop-menu">
+              <ul class="flex gap-x-4 desktop-menu items-center">
+                <li class="cursor-pointer hover:text-[#F5DACA]">
+                  <a href="index.html">Main</a>
+                </li>
+
+                <!-- Выпадающий блок -->
+                <li class="relative">
+                  <button
+                    id="dropdownBtn"
+                    class="flex items-center gap-1 hover:text-[#F5DACA]"
+                  >
+                    Services
+                    <svg
+                      id="arrowIcon"
+                      class="w-4 h-4 transition-transform duration-200"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+
+                  <ul
+                    id="dropdownMenu"
+                    class="absolute left-0 mt-2 bg-white shadow-lg border rounded-md min-w-[200px] z-20 hidden"
+                  >
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Injectable.html">Injectables</a>
+                    </li>
+                    <li class="text-[#D39A78] font-semibold px-4 py-2">
+                      <a href="Facialcare.html">Facialcare</a>
+                    </li>
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Hardwarecosmetology.html">Hardwarecosmetology</a>
+                    </li>
+                    <li class="hover:bg-[#F5DACA]/30 px-4 py-2">
+                      <a href="Permanentmakeup.html">Permanentmakeup</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="cursor-pointer hover:text-[#F5DACA]">
+                  <a href="CustomerReviews.html">Customer Reviews</a>
+                </li>
+                <li class="cursor-pointer hover:text-[#F5DACA]">
+                  <a href="contact.html">Contacts</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <script>
+      const dropdownBtn = document.getElementById("dropdownBtn");
+      const dropdownMenu = document.getElementById("dropdownMenu");
+      const arrowIcon = document.getElementById("arrowIcon");
+
+      dropdownBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle("hidden");
+        arrowIcon.classList.toggle("rotate-180");
+      });
+
+      // Закрытие при клике вне меню
+      document.addEventListener("click", (e) => {
+        if (!dropdownMenu.classList.contains("hidden")) {
+          dropdownMenu.classList.add("hidden");
+          arrowIcon.classList.remove("rotate-180");
+        }
+      });
+
+      // Чтобы меню не закрывалось при клике на него
+      dropdownMenu.addEventListener("click", (e) => e.stopPropagation());
+    </script>
+
+    <section
+      class="relative h-[500px] bg-[url('./img/2_страница_для_сайте_sense_Фон_для_Facebook,_копия.png')] bg-cover bg-center"
+    >
+      <!-- Полупрозрачная подложка (если нужна, можно удалить) -->
+      <div class="absolute inset-0 bg-black/20"></div>
+
+      <div class="absolute left-10 bottom-20 text-left z-10 flex flex-col">
+        <div
+          class="bg-black text-white px-6 py-4 inline-block fade-on-scroll fade-left"
+        >
+          <h1 class="text-3xl md:text-4xl">
+            Expert facials, deep cleansing, microneedling, and acne solutions —
+            personalized skincare for glowing, healthy skin in New York City
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section class="">
+      <h1 class="text-center mt-16 font-bold text-5xl text-[#CD825B]">We offer vip nail services</h1>
+      <div class="relative flex items-center mx-auto pt-8 sm:pl-28 pl-12 pr-12">
+        <div class="relative w-full z-10 sm:-mt-40">
+          <div
+            class="absolute top-[38vw] left-[20vw] sm:w-96 sm:h-96 w-72 h-72 bg-[#CD825B] rounded-full -z-10 fade-on-scroll fade-top"
+          ></div>
+          <div
+            class="sm:w-[55vw] w-[70vw] w-96 relative max-sm:-top-24 pt-60 max-sm:-left-5 fade-on-scroll fade-left"
+          >
+            <img loading="lazy"
+              src="https://img.pravda.ru/image/preview/article/5/5/3/2227553_amp.jpeg"
+              alt="Салон красоты"
+              class=""
+            />
+          </div>
+        </div>
+
+        <div
+          class="fade-on-scroll fade-down bg-white py-16 sm:py-16 px-8 mt-20 ml-[-38rem] max-w-[70vw] z-20"
+        >
+          <h1 class="text-7xl text-[#CD825B] font-extrabold mb-4">
+            For all your hands and feet do for you
+          </h1>
+        </div>
+      </div>
+    </section> -->
+    <section class="relative py-24 px-6 bg-white text-center overflow-hidden">
+      <!-- Фоновое изображение -->
+      <div class="absolute inset-0 z-0">
+        <img
+          loading="lazy"
+          src="https://img.freepik.com/free-photo/hands-with-pastel-manicure-holding-flower-close-up_186202-7557.jpg"
+          alt="Facial care treatment — skin renewal and glow in NYC."
+          class="w-full h-full object-cover opacity-10"
+        />
+      </div>
+
+      <!-- Контент -->
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <!-- Заголовок -->
+        <h2 class="text-5xl font-bold text-grey-700 mb-2 fade-from-back">
+          Professional Facials at Sense of Beauty Studio, New York
+        </h2>
+        <div class="w-12 h-1 bg-[#F5DACA] mx-auto mb-4 fade-from-back"></div>
+        <p class="text-grey-700 mb-12 fade-from-back">
+          Glow naturally with expert facials at
+          <span class="font-bold">Sense of Beauty Studio</span> — personalized
+          skincare using advanced techniques and premium products.
+        </p>
+
+        <!-- Сетка карточек -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Карточка 1 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (1).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">
+              Classic Facial Cleansing
+            </h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">$150</p>
+          </div>
+
+          <!-- Карточка 2 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (2).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">
+              Deep Facial Cleansing
+            </h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">
+              Ultrasound + Cold Plasma — $200
+            </p>
+          </div>
+
+          <!-- Карточка 3 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (3).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">Chemical Peels</h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">from $100</p>
+          </div>
+
+          <!-- Карточка 4 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (4).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">
+              Carbon Laser Peeling
+            </h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">from $180</p>
+          </div>
+
+          <!-- Карточка 5 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (5).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">Microneedling</h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">
+              with vitamins or PRP — $150–$170
+            </p>
+          </div>
+
+          <!-- Карточка 6 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (6).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">Facial Massage</h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">
+              manual/device-based — from $85
+            </p>
+          </div>
+
+          <!-- Карточка 7 -->
+          <div class="bg-white py-12 px-8 shadow-sm fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/Facial (7).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-24 h-24 mx-auto rounded-full object-cover mb-4"
+            />
+            <h3 class="text-xl font-semibold text-center">
+              Acne & Post-Acne Treatment
+            </h3>
+            <p class="text-grey-700 text-xl mt-2 text-center">$150</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#F5DACA] py-20 px-6 text-grey-700 text-center">
+      <div class="max-w-6xl mx-auto">
+        <!-- Заголовок -->
+        <h2 class="text-5xl font-bold mb-4 fade-from-back">
+          Before & After Results
+        </h2>
+
+        <!-- Карточки -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mt-10">
+          <!-- Карточка 1 -->
+          <div class="bg-white text-black fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/1.1 (3).png"
+              alt="Deep Facial Cleansing NYC — Before and After"
+              class="w-full h-72 object-cover"
+            />
+            <div class="py-4 tracking-wide">
+              <h3 class="text-xl font-semibold">
+                Deep Facial Cleansing (Ultrasound + Cold Plasma)
+              </h3>
+            </div>
+          </div>
+
+          <!-- Карточка 2 -->
+          <div class="bg-white text-black fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/2.2.2.png"
+              alt="Chemical Peel Treatment NYC — Before and After"
+              class="w-full h-72 object-cover"
+            />
+            <div class="py-4 tracking-wide">
+              <h3 class="text-xl font-semibold">Chemical Peels</h3>
+            </div>
+          </div>
+
+          <!-- Карточка 3 -->
+          <div class="bg-white text-black fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/3.3 (3).png"
+              alt="Microneedling with Vitamins or PRP NYC — Before and After"
+              class="w-full h-72 object-cover"
+            />
+            <div class="py-4 tracking-wide">
+              <h3 class="text-xl font-semibold">
+                Microneedling (with Vitamins or PRP)
+              </h3>
+            </div>
+          </div>
+
+          <!-- Карточка 4 -->
+          <div class="bg-white text-black fade-on-scroll fade-down">
+            <img
+              loading="lazy"
+              src="./img/4.4 (3).png"
+              alt="Carbon Laser Peeling NYC — Before and After"
+              class="w-full h-72 object-cover"
+            />
+            <div class="py-4 tracking-wide">
+              <h3 class="text-xl font-semibold">Carbon Laser Peeling</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative bg-[#FDF4EF] py-24 px-6 text-center">
+      <div class="max-w-5xl mx-auto relative z-10">
+        <!-- Заголовок -->
+        <h2 class="text-5xl font-bold text-grey-700 mb-12 fade-from-back">
+          Why Choose Sense of Beauty Studio for Your Facials in NYC?
+        </h2>
+
+        <!-- Текстовые колонки -->
+        <div
+          class="grid md:grid-cols-2 sm:gap-12 text-gray-700 text-left text-lg px-4"
+        >
+          <p class="fade-on-scroll fade-left">
+            ✔️ Certified skincare specialists <br />
+            ✔️ Premium European products
+          </p>
+
+          <p class="fade-on-scroll fade-right">
+            ✔️ Clean, sterile environment <br />
+            ✔️ Personalized treatments for visible results
+          </p>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="mt-12">
+          <a
+            href="https://wa.me/19297817207"
+            class="fade-from-back inline-block bg-[#000] text-white px-8 py-3 text-sm font-semibold tracking-wider uppercase hover:bg-[#b4663a] transition"
+          >
+            book an appointment
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#F5DACA] py-20 px-6">
+      <div
+        class="max-w-7xl mx-auto grid md:grid-cols-2 gap-0 bg-white shadow-lg overflow-hidden"
+      >
+        <!-- Изображение -->
+        <div class="h-full w-full fade-on-scroll fade-left">
+          <img
+            loading="lazy"
+            src="./img/3rd Page (Facial Treatments & Skincare Page).png"
+            alt="Facial care treatment — skin renewal and glow in NYC."
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Контент -->
+        <div
+          class="fade-on-scroll fade-right p-10 text-gray-800 flex flex-col justify-between relative"
+        >
+          <div>
+            <h2 class="text-5xl font-medium text-grey-700 mb-6">
+              FAQ – Facial Treatments & Skincare in NYC
+            </h2>
+            <p class="mb-6">
+              <strong>Q: What’s the best facial for my skin type?</strong><br />
+              A: At Sense of Beauty Studio in NYC, we tailor facials to your
+              skin's needs—whether it’s hydration, anti-aging, acne, or deep
+              cleansing. Our licensed estheticians will recommend the best
+              option after a skin analysis.
+              <br /><br />
+              <strong>Q: How often should I get a facial?</strong><br />
+              A: Most skin types benefit from facials every 4–6 weeks. For
+              concerns like acne or pigmentation, more frequent treatments may
+              be recommended.
+              <br /><br />
+              <strong>Q: Is there any downtime after a facial?</strong><br />
+              A: Minimal to none. You may experience slight redness after
+              treatments like peels or microneedling, but it typically fades
+              within 24–48 hours.
+              <br /><br />
+              <strong>Q: Do facials help with acne?</strong><br />
+              A: Yes. We offer targeted acne treatments, including deep
+              cleansing facials, chemical peels, and cold plasma therapy to
+              reduce breakouts and improve skin clarity.
+              <br /><br />
+              <strong>Q: Are your products safe for sensitive skin?</strong
+              ><br />
+              A: Absolutely. We use only professional, dermatologist-approved
+              products that are gentle and effective—even for sensitive or
+              reactive skin.
+            </p>
+            <p class="font-medium italic">
+              Still have questions about our facial treatments in New York?<br />
+              Contact Sense of Beauty Studio — we’re here to help you choose the
+              perfect skincare solution for your skin’s unique needs.
+            </p>
+          </div>
+
+          <!-- Кнопка -->
+          <div class="mt-8">
+            <a
+              href="tel:+19297817207"
+              class="bg-[#000] text-white px-6 py-3 inline-block uppercase text-sm font-medium tracking-wider hover:bg-[#a45a33] transition"
+            >
+              Contact Us
+            </a>
+          </div>
+
+          <!-- Узор точек -->
+          <div class="absolute bottom-6 right-6">
+            <svg width="80" height="80" fill="#C57042" class="opacity-70">
+              <g transform="rotate(180,40,40)">
+                <circle cx="10" cy="10" r="5" />
+                <circle cx="20" cy="20" r="5" />
+                <circle cx="30" cy="30" r="5" />
+                <circle cx="40" cy="40" r="5" />
+                <circle cx="50" cy="50" r="5" />
+                <circle cx="60" cy="60" r="5" />
+                <circle cx="70" cy="70" r="5" />
+                <circle cx="20" cy="10" r="5" />
+                <circle cx="30" cy="10" r="5" />
+                <circle cx="30" cy="20" r="5" />
+                <circle cx="40" cy="10" r="5" />
+                <circle cx="40" cy="20" r="5" />
+                <circle cx="40" cy="30" r="5" />
+                <circle cx="50" cy="10" r="5" />
+                <circle cx="50" cy="20" r="5" />
+                <circle cx="50" cy="30" r="5" />
+                <circle cx="50" cy="40" r="5" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-white py-20 sm:px-6 flex flex-col justify-center items-center"
+    >
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div
+          class="flex flex-col justify-center bg-[#FDF4EF] p-8 text-center h-full"
+        >
+          <h2 class="text-4xl font-bold text-grey-700 mb-6">Testimonials</h2>
+          <div class="flex justify-center">
+            <img
+              loading="lazy"
+              src="./img/Testimonials (1).png"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="w-96 h-96 object-cover rounded-full shadow-xl"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-10 sm:py-20 px-8">
+          <div>
+            <p class="text-grey-700 text-7xl leading-none">“</p>
+            <p class="text-gray-700 mb-2 -mt-8 font-semibold">
+              "Absolutely thrilled with the Plasmotherapy! My skin glows, and
+              the team made me feel truly cared for. Will definitely return."
+            </p>
+            <p class="font-bold text-gray-900">Natalia Naminova</p>
+          </div>
+
+          <div>
+            <p class="text-grey-700 text-7xl leading-none">“</p>
+            <p class="text-gray-700 mb-2 -mt-8 font-semibold">
+              "I’m a regular here. Always top-notch service and great results.
+              Highly recommend!"
+            </p>
+            <p class="font-bold text-gray-900">Dinara Boshomdzhieva</p>
+          </div>
+
+          <div>
+            <p class="text-grey-700 text-7xl leading-none">“</p>
+            <p class="text-gray-700 mb-2 -mt-8 font-semibold">
+              "Very satisfied! Great team and excellent work. Will come back
+              again."
+            </p>
+            <p class="font-bold text-gray-900">Aldar Erdniev</p>
+          </div>
+        </div>
+      </div>
+      <!-- Кнопка -->
+      <div class="mt-12">
+        <a
+          href="https://wa.me/19297817207"
+          class="fade-from-back inline-block bg-[#000] text-white px-8 py-3 text-sm font-semibold tracking-wider uppercase hover:bg-[#b4663a] transition"
+        >
+          book an appointment
+        </a>
+      </div>
+    </section>
+
+    <footer class="bg-[#FCF3EF]">
+      <div class="grid md:grid-cols-2">
+        <!-- Левая часть -->
+        <div class="py-12 text-[#000] space-y-6 flex justify-center px-8">
+          <div class="flex flex-col justify-center">
+            <div class="text-center fade-on-scroll fade-left">
+              <div class="flex justify-start mb-6 items-center">
+                <div class="flex items-center justify-center gap-1">
+                  <p class="text-3xl">
+                    <ion-icon name="call"></ion-icon>
+                  </p>
+                  <a
+                    href="tel:+19297817207"
+                    class="text-2xl font-medium mb-2 text-start"
+                  >
+                    +1 (929) 781-7207
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-3xl font-medium fade-on-scroll fade-left">
+                <ion-icon name="location-outline"></ion-icon>
+              </h3>
+              <p class="text-md font-semibold mb-8 fade-on-scroll fade-left">
+                1009 Brighton Beach Ave, Suite 303, Brooklyn,
+                <br />
+                NY 11235
+              </p>
+            </div>
+
+            <div>
+              <h3
+                class="text-2xl font-medium mb-4 fade-on-scroll fade-from-back inline-block"
+              >
+                follow us
+              </h3>
+              <div class="flex gap-4 text-3xl mb-4 fade-on-scroll fade-down">
+                <a href="#">
+                  <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+                <a href="https://www.instagram.com/sense_beauty_nyc/">
+                  <ion-icon name="logo-instagram"></ion-icon> </a
+                ><a href="https://wa.me/19297817207">
+                  <ion-icon name="logo-whatsapp"></ion-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть с картинкой и фоном -->
+        <div class="relative">
+          <div
+            class="absolute top-0 left-0 w-1/3 h-full bg-[#F5DACA] z-0 fade-on-scroll fade-left"
+          ></div>
+          <div
+            class="relative z-10 hidden md:flex justify-center items-center h-full fade-on-scroll fade-right"
+          >
+            <img
+              loading="lazy"
+              src="https://shelly.ua/image/catalog/blog/yak-omoloditi-shkiru-ruk/yak-omoloditi-shkiru-ruk-3.jpg.webp"
+              alt="Facial care treatment — skin renewal and glow in NYC."
+              class="max-h-96 object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Подвал -->
+    <footer class="bg-[#333333] text-white py-12 text-center">
+      <p class="text-sm">@Sense of Beauty NYC 2025 / New York, USA</p>
+      <div class="flex justify-center items-center">
+        <p class="text-xs text-gray-400">
+          Developed by a team of professionals —
+        </p>
+        <p class="ml-1.5 mt-1 text-xl">
+          <a
+            href="https://www.instagram.com/ascending_sales_online/"
+            title="Instagram"
+            aria-label="Instagram"
+          >
+            <ion-icon name="logo-instagram"></ion-icon>
+          </a>
+        </p>
+      </div>
+    </footer>
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      AOS.init({
+        duration: 9000, // длительность анимации
+        once: false, // анимация один раз
+      });
+    </script>
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            } else {
+              entry.target.classList.remove("active");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      ); // 20% видимости
+
+      document
+        .querySelectorAll(".fade-on-scroll")
+        .forEach((el) => observer.observe(el));
+      document
+        .querySelectorAll(".fade-from-back")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
